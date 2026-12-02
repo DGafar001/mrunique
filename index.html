@@ -1,133 +1,564 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <!-- Optimized SEO Title (Max 60 characters) -->
-    <title>Uqbyte Tech Hub | Premium Software & Web Development Solutions</title>
-    
-    <!-- Meta Description for Search Result Snippet (Max 160 characters) -->
-    <meta name="description" content="Uqbyte Tech Hub crafts high-performance software architectures and modern web applications. Sign up to get notified when our next-gen digital solutions launch.">
-    
-    <!-- Search Engine Robots Control -->
-    <meta name="robots" content="index, follow">
-    
-    <!-- Open Graph Tags for Social Media (Facebook, LinkedIn) -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Uqbyte Tech Hub | Coming Soon">
-    <meta property="og:description" content="Next-gen web applications and high-performance software architectures built to transform your business.">
-    <meta property="og:url" content="https://uqbyte.com"> <!-- Replace with your actual domain -->
-    <meta property="og:image" content="https://uqbyte.com/assets/og-image.jpg"> <!-- Link to a branding image -->
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="UQBYTE Concept delivers premium websites, custom software, school systems, inventory platforms, and digital strategy for ambitious businesses." />
+    <meta name="keywords" content="software engineer, web solutions, custom software, school management system, inventory system, web development, UQBYTE Concept" />
+    <meta name="theme-color" content="#0A2540" />
+    <meta name="author" content="Daud Abdul-Gafar Olamilekan" />
+    <meta property="og:title" content="UQBYTE Concept | Premium Software Engineering & Web Solutions" />
+    <meta property="og:description" content="Premium business websites and software systems designed to grow brands, optimize operations, and convert visitors into clients." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://uqbyte.name.ng" />
+    <meta property="og:image" content="https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=1200&q=80" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="UQBYTE Concept | Premium Software Engineering & Web Solutions" />
+    <meta name="twitter:description" content="Modern, high-performance websites and software for businesses ready to scale." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="canonical" href="https://uqbyte.name.ng" />
+    <title>UQBYTE Concept | Premium Software Engineering,Digital Marketing & Web Solutions</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "UQBYTE Concept",
+        "url": "https://uqbyte.name.ng",
+        "logo": "https://uqbyteconcept.com/assets/portrait.svg",
+        "description": "Premium software engineering and web solutions company based on quality, performance, and client satisfaction.",
+        "founder": "Daud Abdul-Gafar Olamilekan",
+        "foundingDate": "2021"
+      }
+    </script>
+  </head>
+  <body>
+    <div class="loader" aria-hidden="true"> 
+      <div class="loader__ring"></div>
+      <p>UQBYTE Concept</p>
+    </div>
 
-    <!-- Twitter Card Data -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Uqbyte Tech Hub | Next-Gen Software Solutions">
-    <meta name="twitter:description" content="Transforming your digital vision into reality. Sign up for launch updates.">
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
 
-    <!-- Custom Pure CSS File Link -->
-    <link rel="stylesheet" href="style.css">
-    
-    <!-- Favicon (Essential for search result branding) -->
-    <link rel="icon" type="image/png" href="image/brandlogo.png">
-</head>
-
-<body class="body-container">
-
-    <!-- Background Decorative Elements -->
-    <div class="blur-glow blur-top"></div>
-    <div class="blur-glow blur-bottom"></div>
-
-    <!-- Header Navigation -->
-    <header class="main-header">
-        <div class="logo-wrapper">
-            <!-- Logo Icon -->
-            <div class="logo-icon"><img src="image/brandlogo.png" alt="uqbyte logo"></div>
-            <span class="logo-text">
-                Uqbyte<span class="logo-dot">.</span>
-            </span>
-        </div>
-        <div class="status-badge" id="statusbadge">
-            Coming Soon
-        </div>
+    <header class="site-header">
+      <a class="brand" href="#home">
+        <span class="brand__mark"> <img src="assets/images/uqbytelogo.png" alt="uqbyte logo"></span>
+        <span class="brand__text">UQBYTE Concept</span>
+      </a>
+      <nav class="site-nav" aria-label="primary navigation">
+        <a href="#home" onclick="opennav()">Home</a>
+        <a href="#about" onclick="opennav()">About</a>
+        <a href="#services"  onclick="opennav()">Services</a>
+        <a href="#portfolio" onclick="opennav()">Portfolio</a>
+        <a href="#process" onclick="opennav()">Process</a> 
+        <a href="#testimonials" onclick="opennav()">Testimonials</a>
+        <a href="#pricing" onclick="opennav()">Pricing</a>
+        <a href="#faq" onclick="opennav()">FAQ</a>
+        <a href="#contact" onclick="opennav()">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
+          <span class="theme-toggle__icon">☀️</span>
+        </button>
+        <a class="button button--small" href="#contact">Get a Quote</a>
+      </div>
+      <div class="hambuger" id="ham" onclick="opennav()">&#9776;</div>
+      
     </header>
 
-    <!-- Main Content Area -->
-    <main class="main-content">
-        
-        <!-- Glassmorphism Card -->
-        <div class="glass-card glow-effect">
-            
-    <!-- Founder Profile Block -->
-    <div class="profile-container">
-    <div class="avatar-ring">
-       <div class="progressive-image-wrapper">
-        <!-- 1. The ultra-small, low-res image (e.g., 20px wide, blurred via CSS) -->
-        <img src="image/brandlogo.png" alt="" class="founder-avatar placeholder-blur">
-        <!-- 2. The high-resolution heavy image (loaded dynamically via JS) -->
-        <img data-src="image/founderavatar.png" alt="Daud A.O - Founder of Uqbyte Tech Hub" class="founder-avatar real-image opacity-0">
-    </div>
-</div>
-
-                <div class="founder-info">
-                    <h2 class="founder-name">Daud A.O</h2>
-                    <span class="founder-title">Founder</span>
-                </div>
-            </div>
-
-            
-            <!-- Tagline Badge -->
-            <span class="tagline-badge">
-                Next-Gen Web & Software Solutions
-            </span>
-            
-            <!-- Main Heading -->
-            <h1 class="hero-heading">
-                Crafting the Digital <br class="desktop-only"/>
-                <span class="gradient-text">Future of Business</span>
-            </h1>
-            
-            <!-- Subheading Description -->
-            <p class="hero-subheading">
-                Uqbyte Tech Hub is building premium, high-performance software architectures and modern web applications. We launch soon to transform your digital vision into reality.
-            </p>
-            
-            <!-- Newsletter Form -->
-            <form id="notifyForm" class="newsletter-form">
-                <input 
-                    type="email" 
-                    id="emailInput"
-                    required 
-                    placeholder="Enter your email address" 
-                    class="email-input"
-                >
-                <button type="submit" class="submit-button">
-                    Notify Me
-                </button>
-            </form>
-            
+    <main id="home">
+      <section class="hero section">
+        <div class="hero__content reveals"> 
+          <p class="eyebrow">Luxury digital experiences for modern businesses</p>
+          <p class="eyebrow2">The Gentry of Technology and Advancement</p>
+          <h1>Web Solutions Expert & Marketing Strategist</h1>
+          <p class="hero__description">I build elegant, conversion-focused websites and intelligent software systems that turn complexity into clarity and ideas into revenue.</p>
+          <div class="hero__actions">
+            <a class="button" href="#contact">Get Started</a>
+            <a class="button button--ghost" href="#portfolio">View Portfolio</a>
+          </div>
+          <div class="hero__stats">
+            <article>
+              <strong data-count="70">0</strong>
+              <span>Projects Completed</span>
+            </article>
+            <article>
+              <strong data-count="65">0</strong>
+              <span>Happy Clients</span>
+            </article>
+            <article>
+              <strong data-count="7">0</strong>
+              <span>Years Experience</span>
+            </article>
+            <article>
+              <strong data-count="99">0</strong>
+              <span>Satisfaction Rate</span>
+            </article>
+          </div>
         </div>
-           <!--modal for coming soon-->
-             <div class="mymodal">
-                 <h4 class modaltext2>Stay tuned</h4>
-                 <h3 class="modaltext1">Coming Soon !!!</h3>
-                 <div class="modalbtn"><button id="modalbtn">close</button></div>
-             </div>
+        <div class="hero__visual reveals">
+          <div class="hero__image-card">
+            <img src="assets/images/Daud OA.png" alt="Portrait of Daud Abdul-Gafar Olamilekan" />
+          </div>
+         </div> 
+      </section>
+
+      <section id="about" class="section about">
+        <div class="section-heading reveal">
+          <p class="eyebrow">About UQBYTE Concept</p>
+          <h2>We create premium digital experiences that earn trust and drive growth.</h2>
+        </div>
+        <div class="about__grid">
+          <div class="about__copy reveal">
+            <p>UQBYTE Concept is a software company founded by <span class="ceo">Daud Abdul-Gafar Olamilekan</span>, a software engineer, Marketing Strategist and web solutions expert focused on building systems that are fast, secure, beautiful, and deeply useful. Every engagement is shaped around your brand, audience, and revenue goals.</p>
+            <p>Our mission is to make high-end technology accessible to businesses that want clarity, sophistication, and measurable results. From corporate websites to school portals and business automation systems, we deliver quality that feels as premium as it performs.</p>
+            <div class="values">
+              <div><h3>Precision</h3><p>Every detail is engineered with care.</p></div>
+              <div><h3>Integrity</h3><p>We build with transparency and accountability.</p></div>
+              <div><h3>Performance</h3><p>Fast, resilient systems that scale with you.</p></div>
+            </div>
+            <div class="about__actions">
+              <a class="button" href="assets/myCV.pdf" download>Download CV</a>
+              <a class="button button--ghost" href="#contact">Book a Discovery Call</a>
+            </div>
+          </div>
+          <div class="timeline reveal">
+            <h3>Professional Timeline</h3>
+            <div class="timeline__item">
+              <span>2021</span>
+              <div><strong>Founded UQBYTE Concept</strong><p>Started building premium digital products for startups and established brands.</p></div>
+            </div>
+            <div class="timeline__item">
+              <span>2022</span>
+              <div><strong>Expanded into business systems</strong><p>Delivered school portals, inventory platforms, and custom web applications.</p></div>
+            </div>
+            <div class="timeline__item">
+              <span>2024</span>
+              <div><strong>Scaled into full-stack digital solutions</strong><p>Focused on performance, SEO, accessibility, and conversion optimization.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="services" class="section services">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Services</p>
+          <h2>High-impact digital products crafted for growth and efficiency.</h2>
+        </div>
+        <div class="services__grid">
+          <article class="card reveal">
+            <div class="card__icon">01</div>
+            <h3>Website Development</h3>
+            <p>Premium one-page to multi-page websites aligned with your brand and business goals.</p>
+            <ul>
+              <li>Responsive UI</li>
+              <li>SEO-first structure</li>
+              <li>Fast loading performance</li>
+            </ul>
+            <a href="#contact">Learn More</a>
+          </article>
+          <article class="card reveal">
+            <div class="card__icon">02</div>
+            <h3>Web Application Development</h3>
+            <p>Robust web apps for operations, dashboards, admin tools, and client portals.</p>
+            <ul>
+              <li>Custom workflows</li>
+              <li>Secure architecture</li>
+              <li>Scalable integrations</li>
+            </ul>
+            <a href="#contact">Learn More</a>
+          </article>
+          <article class="card reveal">
+            <div class="card__icon">03</div>
+            <h3>School Management Systems</h3>
+            <p>Modern educational platforms built to simplify administration and enrich student experience.</p>
+            <ul>
+              <li>Student records</li>
+              <li>Fee & attendance modules</li>
+              <li>Custom reporting</li>
+            </ul>
+            <a href="#contact">Learn More</a>
+          </article>
+          <article class="card reveal">
+            <div class="card__icon">04</div>
+            <h3>Student Portals</h3>
+            <p>Student-centered portals that improve communication, access, and digital engagement.</p>
+            <ul>
+              <li>Dashboard access</li>
+              <li>Course materials</li>
+              <li>Notifications</li>
+            </ul>
+            <a href="#contact">Learn More</a>
+          </article>
+          <article class="card reveal">
+            <div class="card__icon">05</div>
+            <h3>Inventory Management Systems</h3>
+            <p>Control stock, orders, suppliers, and reporting with intelligent business tools.</p>
+            <ul>
+              <li>Live tracking</li>
+              <li>Low-stock alerts</li>
+              <li>Role-based access</li>
+            </ul>
+            <a href="#contact">Learn More</a>
+          </article>
+          <article class="card reveal">
+            <div class="card__icon">06</div>
+            <h3>POS Systems</h3>
+            <p>Streamlined point-of-sale systems for retail environments that need speed and reliability.</p>
+            <ul>
+              <li>Fast checkout</li>
+              <li>Sales analytics</li>
+              <li>Inventory sync</li>
+            </ul>
+            <a href="#contact">Learn More</a>
+          </article>
+          <article class="card reveal">
+            <div class="card__icon">07</div>
+            <h3>E-commerce Websites</h3>
+            <p>Luxury storefronts built to convert clicks into confident purchases.</p>
+            <ul>
+              <li>Product catalogs</li>
+              <li>Secure checkout</li>
+              <li>Marketing integrations</li>
+            </ul>
+            <a href="#contact">Learn More</a>
+          </article>
+          <article class="card reveal">
+            <div class="card__icon">08</div>
+            <h3>Database Design & API Integration</h3>
+            <p>Reliable data architecture and seamless integrations that power modern operations.</p>
+            <ul>
+              <li>Scalable databases</li>
+              <li>Third-party APIs</li>
+              <li>Automation-ready design</li>
+            </ul>
+            <a href="#contact">Learn More</a>
+          </article>
+          <article class="card reveal">
+            <div class="card__icon">09</div>
+            <h3>Website Maintenance & Bug Fixing</h3>
+            <p>Keep your systems fast, secure, and evolving with thoughtful care and support.</p>
+            <ul>
+              <li>Performance tuning</li>
+              <li>Security updates</li>
+              <li>Fast bug resolution</li>
+            </ul>
+            <a href="#contact">Learn More</a>
+          </article>
+          <article class="card reveal">
+            <div class="card__icon">10</div>
+            <h3>Landing Pages</h3>
+            <p>High-converting landing experiences built to turn visitors into leads and sales.</p>
+            <ul>
+              <li>Lead capture</li>
+              <li>A/B-friendly structure</li>
+              <li>Conversion-first UX</li>
+            </ul>
+            <a href="#contact">Learn More</a>
+          </article>
+          <article class="card reveal">
+            <div class="card__icon">11</div>
+            <h3>Corporate Websites</h3>
+            <p>Professional digital presences for brands that want to look authoritative and premium.</p>
+            <ul>
+              <li>Executive storytelling</li>
+              <li>Service clarity</li>
+              <li>Trust-building design</li>
+            </ul>
+            <a href="#contact">Learn More</a>
+          </article>
+          <article class="card reveal">
+            <div class="card__icon">12</div>
+            <h3>Custom Software</h3>
+            <p>Tailored software solutions crafted around your process, not generic templates.</p>
+            <ul>
+              <li>Unique business logic</li>
+              <li>Workflow automation</li>
+              <li>Dedicated support</li>
+            </ul>
+            <a href="#contact">Learn More</a>
+          </article>
+          <article class="card reveal special-card">
+            <div class="card__icon">13</div>
+            <h3>Future Mobile App Development</h3>
+            <p>Coming soon: premium mobile apps designed to extend your digital ecosystem.</p>
+            <ul>
+              <li>Scheduled roadmap</li>
+              <li>Cross-platform vision</li>
+              <li>Early consultation</li>
+            </ul>
+            <a href="#contact">Request Early Access</a>
+          </article>
+        </div>
+      </section>
+
+      <section id="portfolio" class="section portfolio">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Portfolio</p>
+          <h2>Selected work that blends design excellence with practical business value.</h2>
+        </div>
+        <div class="portfolio__filters reveal" aria-label="portfolio filters">
+          <button class="filter active" data-filter="all">All</button>
+          <button class="filter" data-filter="web">Websites</button>
+          <button class="filter" data-filter="software">Software</button>
+          <button class="filter" data-filter="systems">Systems</button>
+        </div>
+        <div class="portfolio__grid">
+          <article class="portfolio-card reveal" data-category="web">
+            <img src="assets/images/onlinestore dashboard.jpg" alt="Premium corporate website project" />
+            <div class="portfolio-card__content">
+              <h3>Online shopping Demo Application</h3>
+              <p>place order and get what you want with ease.</p>
+              <div class="portfolio-card__actions">
+                <a href="portfolio/Kasuwa_Online_Store.html">Live Demo</a>
+                <a href="#contact">GitHub</a>
+              </div>
+            </div>
+          </article>
+          <article class="portfolio-card reveal" data-category="software">
+            <img src="assets/images/coinpulsedashboard.jpg" alt="Custom software dashboard" />
+            <div class="portfolio-card__content">
+              <h3>Cryto app Operational Dashboard</h3>
+              <p>Productivity dashboard designed to centralize workflows and improve executive visibility.</p>
+              <div class="portfolio-card__actions">
+                <a href="portfolio/CoinPulse_Crypto_Dashboard.html">Live Demo</a>
+                <a href="#contact">GitHub</a>
+              </div>
+            </div>
+          </article>
+          <article class="portfolio-card reveal" data-category="systems">
+            <img src="assets/images/weather application.jpg" alt="Weather application system" />
+            <div class="portfolio-card__content">
+              <h3>Weather Application System</h3>
+              <p>Get the information on weather condition of any city around the world with just one click away.</p>
+              <div class="portfolio-card__actions">
+                <a href="portfolio/Skycas_ Weather_App.html">Live Demo</a>
+                <a href="#contact">GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portfolio-card reveal" data-category="systems">
+            <img src="assets/images/uqbytelogo.png" alt="Entertainment Software" />
+            <div class="portfolio-card__content">
+              <h3>Entertainment Software</h3>
+              <p>We also built to entertain client to make them forget their worries and enjoy life with there families</p>
+              <div class="portfolio-card__actions">
+                <a href="portfolio/Sky_Runner_3D(3).html">Live Demo</a>
+                <a href="#contact">GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="portfolio-card reveal" data-category="systems">
+            <img src="assets/images/portfilio website.jpg" alt="Portfolio website" />
+            <div class="portfolio-card__content">
+              <h3>Portfolio website</h3>
+              <p>platform to showcase your skill and capabilities in order to attract customers and getting your brand to the next level</p>
+              <div class="portfolio-card__actions">
+                <a href="portfolio/Uniqqoder_Portfolio.html">Live Demo</a>
+                <a href="#contact">GitHub</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <section id="process" class="section process">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Development Process</p>
+          <h2>A calm, transparent process from strategy to launch.</h2>
+        </div>
+        <div class="process__grid">
+          <article class="process-card reveal"><h3>01. Discovery</h3><p>We understand your objectives, audience, and the outcomes that matter most.</p></article>
+          <article class="process-card reveal"><h3>02. Planning</h3><p>We define the architecture, content strategy, and milestone roadmap with precision.</p></article>
+          <article class="process-card reveal"><h3>03. UI/UX Design</h3><p>We shape premium experiences that are intuitive, elegant, and conversion-ready.</p></article>
+          <article class="process-card reveal"><h3>04. Development</h3><p>We build fast, maintainable systems using modern engineering standards.</p></article>
+          <article class="process-card reveal"><h3>05. Testing</h3><p>Every function is verified for performance, security, and reliability.</p></article>
+          <article class="process-card reveal"><h3>06. Deployment</h3><p>We launch with confidence and ensure your platforms are production-ready.</p></article>
+          <article class="process-card reveal"><h3>07. Support</h3><p>We remain available for enhancements, maintenance, and continued growth.</p></article>
+        </div>
+      </section>
+
+      <section id="testimonials" class="section testimonials">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Testimonials</p>
+          <h2>Trusted by founders, schools, teams, and growing businesses.</h2>
+        </div>
+        <div class="testimonial-slider reveal">
+          <button class="slider-btn" data-direction="prev" aria-label="Previous testimonial">←</button>
+          <div class="testimonial active">
+            <p>“UQBYTE Concept transformed our outdated site into a polished digital platform that immediately increased trust with clients.”</p>
+            <div class="testimonial__meta">
+              <strong>Amara Okafor</strong>
+              <span>BrightPath Consulting</span>
+            </div>
+          </div>
+          <div class="testimonial">
+            <p>“Their team delivered a school portal that feels premium and works beautifully for both staff and parents.”</p>
+            <div class="testimonial__meta">
+              <strong>Michael Adebayo</strong>
+              <span>Evergreen Academy</span>
+            </div>
+          </div>
+          <div class="testimonial">
+            <p>“The system is clean, fast, and built around real operational needs. We saw results quickly.”</p>
+            <div class="testimonial__meta">
+              <strong>Rashid Bello</strong>
+              <span>Northstar Stores</span>
+            </div>
+          </div>
+          <button class="slider-btn" data-direction="next" aria-label="Next testimonial">→</button>
+        </div>
+      </section>
+
+      <section id="pricing" class="section pricing">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Pricing</p>
+          <h2>Flexible engagement models for startups, businesses, and growing teams.</h2>
+        </div>
+        <div class="pricing__grid">
+          <article class="price-card reveal">
+            <h3>Starter</h3>
+            <p class="price">$20-$200</p>
+            <ul>
+              <li>Landing page or small website</li>
+              <li>Responsive design</li>
+              <li>Basic SEO</li>
+            </ul>
+            <a class="button button--ghost" href="#contact">Choose Starter</a>
+          </article>
+          <article class="price-card price-card--featured reveal">
+            <span class="badge">Recommended</span>
+            <h3>Business</h3>
+            <p class="price">$200-2,000</p>
+            <ul>
+              <li>Corporate website</li>
+              <li>Custom sections & automation</li>
+              <li>Advanced SEO and analytics</li>
+            </ul>
+            <a class="button" href="#contact">Choose Business</a>
+          </article>
+          <article class="price-card reveal">
+            <h3>Enterprise</h3>
+            <p class="price">Custom</p>
+            <ul>
+              <li>Full-scale systems</li>
+              <li>Business workflow automation</li>
+              <li>Priority support & maintenance</li>
+            </ul>
+            <a class="button button--ghost" href="#contact">Request Proposal</a>
+          </article>
+        </div>
+      </section>
+
+      <section id="faq" class="section faq">
+        <div class="section-heading reveal">
+          <p class="eyebrow">FAQ</p>
+          <h2>Answers that make your decision easier.</h2>
+        </div>
+        <div class="faq__list">
+          <details class="faq-item reveal" open>
+            <summary>How long does a project take?</summary>
+            <p>Most marketing sites are delivered within 7–14 days, while larger systems may require 3–6 weeks depending on scope.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Do you offer maintenance after launch?</summary>
+            <p>Yes. I provide ongoing support, updates, and performance tuning for clients who want long-term reliability.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Can you build custom systems for schools or businesses?</summary>
+            <p>Absolutely. I design and build tailored systems for education, logistics, retail, and operations.</p>
+          </details>
+        </div>
+      </section>
+
+      <section id="contact" class="section contact">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Contact</p>
+          <h2>Let’s create something exceptional together.</h2>
+        </div>
+        <div class="contact__grid">
+          <form class="contact-form reveal" id="contact_form">
+          <input type="hidden" name="_next" value="daudgafar01@gmail.com">
+          <input type="hidden" name="_captcha" value="false">
+            <label>
+              Full name
+              <input type="text" name="name" required />
+            </label>
+            <label>
+              Email address
+              <input type="email" name="email" required />
+            </label>
+            <label>
+              Project details
+              <textarea name="message" rows="6" required></textarea>
+            </label>
+            <button class="button" type="submit">Send Inquiry</button>
+            <p id='result'class="form-feedback" aria-live="polite"></p>
+          </form>
+          <div class="contact__details reveal">
+            <div class="contact-card">
+              <h3>Direct Contact</h3>
+              <p><strong>Phone:</strong> +234 708 873 8084</p>
+              <p><strong>WhatsApp:</strong> +234 810 730 7544</p>
+              <p><strong>Email:</strong> daudgafar74@gmail.com</p>
+              <p><strong>Website:</strong> https://uqbyte.name.ng</p>
+            </div>
+            <div class="contact-card">
+              <h3>Locations & Support</h3>
+              <p>Available for remote projects worldwide and local collaborations in Nigeria.</p>
+              <a class="button button--ghost" href="https://wa.me/2348107307544" target="_blank" rel="noreferrer">Live Chat</a>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="main-footer">
-        <div class="copyright-text">
-            &copy; 2026 Uqbyte Tech Hub. All rights reserved.
-        </div>
-        <div class="footer-links">
-            <a href="#" class="footer-link">Twitter</a>
-            <a href="#" class="footer-link">LinkedIn</a>
-            <a href="#" class="footer-link">Contact</a>
-        </div>
+    <footer class="site-footer">
+      <div>
+        <a class="brand" href="#home">
+          <span class="brand__mark"></span>
+          <span class="brand__text">UQBYTE Concept</span>
+        </a>
+        <p>Your Satisfaction Is Our Priority.</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div>
+        <h3>Services</h3>
+        <a href="#services">Web Development</a>
+        <a href="#services">Custom Software</a>
+        <a href="#services">School Systems</a>
+      </div>
+      <div>
+        <h3>Connect</h3>
+        <a href="https://wa.me/8107307544" target="_blank" rel="noreferrer">WhatsApp</a>
+        <a href="mailto:daudgafar74@gmail.com">Email</a>
+        <a href="#">LinkedIn</a>
+      </div>
     </footer>
 
-    <!-- Custom JS Script File Link -->
+    <button class="scroll-top" type="button" aria-label="Scroll to top">↑</button>
+    <a class="whatsapp-float" href="https://wa.me/2348107307544" target="_blank" rel="noreferrer" aria-label="Contact on WhatsApp"> <img src="assets/images/whatsapicon.png" alt=""></a>
+
+    <div class="cookie-banner" role="dialog" aria-label="Cookie consent">
+      <p>This site uses cookies to improve experience and analyze traffic. You can manage your preferences anytime.</p>
+      <div>
+        <button class="button button--small" id="accept-cookies" type="button">Accept</button>
+        <button class="button button--small button--ghost" id="decline-cookies" type="button">Decline</button>
+      </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="script.js"></script>
-</body>
+  </body>
 </html>
