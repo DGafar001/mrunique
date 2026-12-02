@@ -1,0 +1,20 @@
+<svg width="900" height="1100" viewBox="0 0 900 1100" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0A2540" />
+      <stop offset="100%" stop-color="#0099FF" />
+    </linearGradient>
+  </defs>
+  <rect width="900" height="1100" rx="48" fill="url(#bg)" />
+  <circle cx="690" cy="250" r="180" fill="#00D4FF" opacity="0.18" />
+  <circle cx="240" cy="920" r="220" fill="#FFFFFF" opacity="0.1" />
+  <rect x="180" y="160" width="540" height="760" rx="40" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.26)" />
+  <circle cx="450" cy="430" r="160" fill="#EBC8A8" />
+  <path d="M290 700c40-140 160-180 320-140 40 8 74 24 100 48v180H290z" fill="#0A2540" />
+  <path d="M328 430c26-116 114-180 220-180 110 0 198 70 220 180-32 30-86 50-146 50-70 0-138-20-294-50z" fill="#1F2A44" />
+  <circle cx="405" cy="430" r="12" fill="#1F2A44" />
+  <circle cx="495" cy="430" r="12" fill="#1F2A44" />
+  <path d="M395 505c34 28 76 28 110 0" stroke="#8F5D3E" stroke-width="10" stroke-linecap="round" fill="none" />
+  <rect x="270" y="780" width="360" height="92" rx="26" fill="#FFFFFF" opacity="0.18" />
+  <text x="450" y="840" text-anchor="middle" font-size="34" font-family="Segoe UI, sans-serif" fill="#FFFFFF">Daud Abdul-Gafar</text>
+</svg>
