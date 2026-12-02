@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Skycast | Weather App</title>
+<style>
+:root{--bg:#EEF3FA;--surface:#fff;--ink:#0F1733;--muted:#5b6788;--line:#d8e0ee;--blue:#2F5BFF;color-scheme:light;
+--a:#2F5BFF;--b:#6fa8ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A0E22;--surface:#141a38;--ink:#EEF1FF;--muted:#9aa5cc;--line:#262e57;--blue:#6C8BFF;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0A0E22;--surface:#141a38;--ink:#EEF1FF;--muted:#9aa5cc;--line:#262e57;--blue:#6C8BFF;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+:focus-visible{outline:3px solid #FF6B5E;outline-offset:2px}
+.app{max-width:760px;margin:0 auto;padding:20px}
+.top{display:flex;gap:10px;align-items:center;margin-bottom:18px}
+.top h1{font-size:1.3rem;margin:0 auto 0 0;letter-spacing:-.01em}
+.icon{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;height:42px;min-width:42px;padding:0 12px;cursor:pointer;font:600 .95rem inherit;font-family:inherit}
+.icon[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+form{display:flex;gap:8px;margin-bottom:14px}
+input{flex:1;min-width:0;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:0 16px;font:inherit}
+.go{height:48px;padding:0 22px;border:0;border-radius:12px;background:var(--blue);color:#fff;font:700 1rem inherit;font-family:inherit;cursor:pointer}
+.go:disabled{opacity:.6}
+.banner{background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:10px 14px;color:var(--muted);font-size:.9rem;margin-bottom:14px}
+.banner[hidden]{display:none}
+.hero{background:linear-gradient(145deg,var(--a),var(--b));color:#fff;border-radius:22px;padding:26px;transition:background .5s}
+.hero .city{font-size:1.15rem;font-weight:600;opacity:.95}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 10px}
+.temp{font-size:clamp(4rem,16vw,6.5rem);font-weight:800;line-height:1;letter-spacing:-.04em}
+.big{font-size:clamp(3.6rem,14vw,5.5rem)}
+.cond{font-size:1.1rem;opacity:.95}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.stats div{background:rgba(255,255,255,.18);border-radius:12px;padding:10px 12px}
+.stats small{display:block;opacity:.85}
+.stats b{font-size:1.1rem}
+h2{font-size:1.05rem;margin:26px 0 10px}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:10px}
+.day{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center}
+.day .e{font-size:1.7rem}.day small{color:var(--muted)}
+.day b{display:block}
+.msg{text-align:center;padding:48px 10px;color:var(--muted)}
+.msg.err{color:#d6453a}
+.skel{height:250px;border-radius:22px;background:linear-gradient(90deg,var(--line),var(--surface),var(--line));background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.skel{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="app">
+<div class="top">
+<h1>Skycast</h1>
+<button class="icon" id="unit" aria-pressed="false" aria-label="Switch between Celsius and Fahrenheit">°C</button>
+<button class="icon" id="theme" aria-label="Switch colour theme">◐</button>
+</div>
+<form id="f">
+<input id="q" placeholder="Search a city, e.g. Lagos" aria-label="City name" autocomplete="off">
+<button class="go" id="go" type="submit">Search</button>
+</form>
+<div class="banner" id="demo" hidden>Showing sample data. Live weather loads when this page runs on your own site or localhost.</div>
+<div id="out" aria-live="polite"></div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const WX={0:["☀️","Clear sky","sun"],1:["🌤️","Mostly clear","sun"],2:["⛅","Partly cloudy","cloud"],3:["☁️","Overcast","cloud"],45:["🌫️","Fog","cloud"],48:["🌫️","Rime fog","cloud"],51:["🌦️","Light drizzle","rain"],53:["🌦️","Drizzle","rain"],55:["🌧️","Heavy drizzle","rain"],61:["🌧️","Light rain","rain"],63:["🌧️","Rain","rain"],65:["🌧️","Heavy rain","rain"],71:["🌨️","Light snow","snow"],73:["🌨️","Snow","snow"],75:["❄️","Heavy snow","snow"],80:["🌦️","Rain showers","rain"],81:["🌧️","Rain showers","rain"],82:["⛈️","Violent showers","storm"],95:["⛈️","Thunderstorm","storm"],96:["⛈️","Thunderstorm, hail","storm"],99:["⛈️","Thunderstorm, hail","storm"]};
+const MOOD={sun:["#f59e0b","#ef6a4c"],cloud:["#5b7aa6","#8fa6c4"],rain:["#2f4f8f","#4d7fb8"],snow:["#6b8fb5","#b4c9dd"],storm:["#2a2f55","#5a4a8a"]};
+const DEMO={place:"Lagos, Nigeria",cur:{t:29,feel:33,h:74,w:14,c:2},days:[[2,31,25],[1,32,25],[80,29,24],[63,28,24],[2,30,25],[1,31,25],[0,32,26]]};
+let unit="C",state=null;
+const conv=c=>Math.round(unit==="C"?c:c*9/5+32);
+const wx=c=>WX[c]||WX[Object.keys(WX).reduce((p,k)=>Math.abs(k-c)<Math.abs(p-c)?k:p,0)];
+function render(){
+  if(!state)return;
+  const {place,cur,days,dates}=state,[ic,label,mood]=wx(cur.c);
+  const r=document.documentElement.style;r.setProperty("--a",MOOD[mood][0]);r.setProperty("--b",MOOD[mood][1]);
+  const wind=unit==="C"?Math.round(cur.w)+" km/h":Math.round(cur.w*.621)+" mph";
+  $("#out").innerHTML=`<section class="hero"><div class="city">${esc(place)}</div>
+  <div class="row"><div class="temp">${conv(cur.t)}°</div><div class="big" aria-hidden="true">${ic}</div></div>
+  <div class="cond">${label}</div>
+  <div class="stats"><div><small>Feels like</small><b>${conv(cur.feel)}°</b></div><div><small>Humidity</small><b>${Math.round(cur.h)}%</b></div><div><small>Wind</small><b>${wind}</b></div></div></section>
+  <h2>7-day forecast</h2><div class="days">${days.map((d,i)=>{const w=wx(d[0]);const n=i?new Date(dates[i]+"T12:00").toLocaleDateString(undefined,{weekday:"short"}):"Today";return `<div class="day"><small>${n}</small><div class="e" title="${w[1]}">${w[0]}</div><b>${conv(d[1])}°</b><small>${conv(d[2])}°</small></div>`}).join("")}</div>`;
+}
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function demo(){
+  const d=new Date(),dates=DEMO.days.map((_,i)=>new Date(d.getTime()+i*864e5).toISOString().slice(0,10));
+  state={place:DEMO.place+" (sample)",cur:DEMO.cur,days:DEMO.days,dates};
+  $("#demo").hidden=false;render();
+}
+async function load(lat,lon,place){
+  $("#out").innerHTML='<div class="skel"></div>';
+  try{
+    const u=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto`;
+    const r=await fetch(u);if(!r.ok)throw new Error("Weather service error");
+    const j=await r.json(),c=j.current,d=j.daily;
+    state={place,cur:{t:c.temperature_2m,feel:c.apparent_temperature,h:c.relative_humidity_2m,w:c.wind_speed_10m,c:c.weather_code},
+      days:d.time.map((_,i)=>[d.weather_code[i],d.temperature_2m_max[i],d.temperature_2m_min[i]]),dates:d.time};
+    $("#demo").hidden=true;render();
+  }catch(e){demo()}
+}
+async function search(name){
+  $("#out").innerHTML='<div class="skel"></div>';$("#go").disabled=true;
+  try{
+    const r=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(name)}&count=1`);
+    if(!r.ok)throw 0;const j=await r.json();
+    if(!j.results){$("#out").innerHTML=`<p class="msg err">No city found for “${esc(name)}”. Check the spelling and try again.</p>`;return}
+    const p=j.results[0];await load(p.latitude,p.longitude,`${p.name}${p.country?", "+p.country:""}`);
+  }catch(e){demo()}finally{$("#go").disabled=false}
+}
+$("#f").addEventListener("submit",e=>{e.preventDefault();const v=$("#q").value.trim();if(v)search(v)});
+$("#unit").addEventListener("click",e=>{unit=unit==="C"?"F":"C";e.target.textContent="°"+unit;e.target.setAttribute("aria-pressed",unit==="F");render()});
+$("#theme").addEventListener("click",()=>{const r=document.documentElement;const dk=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.theme=dk?"light":"dark"});
+search("Lagos");
+</script>
+</body>
+</html>
