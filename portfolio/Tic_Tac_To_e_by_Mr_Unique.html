@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tic Tac Toe by Mr. Unique</title>
+<style>
+:root{--bg:#f3f1ff;--card:#fff;--ink:#1c1b2e;--mute:#6b6a85;--x:#e11d74;--o:#0891b2;--acc:#6d28d9;--line:#ddd9f5;--cell:#f7f5ff;--win:#fde68a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0d1f;--card:#1a1836;--ink:#f1efff;--mute:#9a98c0;--x:#ff5fa2;--o:#38d9f5;--acc:#a78bfa;--line:#2e2b57;--cell:#232047;--win:#5b4b0a}}
+:root[data-theme="dark"]{--bg:#0e0d1f;--card:#1a1836;--ink:#f1efff;--mute:#9a98c0;--x:#ff5fa2;--o:#38d9f5;--acc:#a78bfa;--line:#2e2b57;--cell:#232047;--win:#5b4b0a}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;justify-content:center;padding:16px}
+.app{width:100%;max-width:460px}
+h1{text-align:center;margin:8px 0 2px;font-size:clamp(1.6rem,6vw,2.2rem);background:linear-gradient(90deg,var(--x),var(--acc),var(--o));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{text-align:center;color:var(--mute);margin:0 0 16px;font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 8px 24px rgba(80,50,160,.12)}
+.lbl{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:14px 0 8px}
+.lbl:first-child{margin-top:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{flex:1 1 auto;min-width:64px;padding:12px 10px;border-radius:12px;border:2px solid var(--line);background:var(--cell);color:var(--ink);font-weight:600;font-size:.95rem;cursor:pointer}
+.opt.on{border-color:var(--acc);background:var(--acc);color:#fff}
+input{width:100%;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--cell);color:var(--ink);font-size:1rem;margin-bottom:8px}
+.btn{width:100%;padding:14px;border:0;border-radius:14px;background:linear-gradient(90deg,var(--x),var(--acc));color:#fff;font-size:1.05rem;font-weight:700;cursor:pointer;margin-top:6px}
+.btn.alt{background:var(--cell);color:var(--ink);border:2px solid var(--line)}
+.row{display:flex;gap:8px}
+.hide{display:none!important}
+.score{display:flex;gap:8px;margin-bottom:12px}
+.pl{flex:1;text-align:center;padding:10px 6px;border-radius:14px;border:2px solid var(--line);background:var(--card)}
+.pl.act{border-color:var(--acc);box-shadow:0 0 0 3px rgba(139,92,246,.25)}
+.pl b{display:block;font-size:.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl span{font-size:1.8rem;font-weight:800}
+.pl.x span{color:var(--x)}.pl.o span{color:var(--o)}
+.mid{flex:.7;display:flex;flex-direction:column;justify-content:center;text-align:center;font-size:.8rem;color:var(--mute)}
+.status{text-align:center;font-weight:700;min-height:1.6em;margin:4px 0 12px}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(100%,380px);margin:0 auto 14px}
+.cell{aspect-ratio:1;border-radius:16px;border:0;background:var(--cell);font-size:clamp(2.4rem,14vw,4rem);font-weight:800;cursor:pointer;color:var(--ink);transition:transform .12s,background .2s}
+.cell:hover:not(:disabled){transform:scale(1.04)}
+.cell.X{color:var(--x)}.cell.O{color:var(--o)}
+.cell.win{background:var(--win);animation:pop .5s ease infinite alternate}
+@keyframes pop{to{transform:scale(1.06)}}
+.about{text-align:center}
+.av{width:64px;height:64px;border-radius:50%;margin:0 auto 8px;background:linear-gradient(135deg,var(--x),var(--o));display:grid;place-items:center;font-size:1.8rem;color:#fff;font-weight:800}
+.link{background:none;border:0;color:var(--acc);font-weight:700;cursor:pointer;font-size:.95rem;display:block;margin:6px auto}
+.top{display:flex;justify-content:flex-end}
+.top button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:6px 10px;cursor:pointer}
+.res{text-align:center}
+.res h2{margin:4px 0}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top"><button id="theme" aria-label="Toggle theme">🌓</button></div>
+  <h1>Tic Tac Toe</h1>
+  <p class="sub">Crafted by Mr. Unique (Uniqqoder)</p>
+
+  <section id="setup" class="card">
+    <div class="lbl">Game mode</div>
+    <div class="opts" id="modeOpts">
+      <button class="opt on" data-v="pvp">👥 Two players</button>
+      <button class="opt" data-v="ai">🧠 Vs Mr. Unique</button>
+    </div>
+    <div class="lbl">Rounds</div>
+    <div class="opts" id="roundOpts">
+      <button class="opt" data-v="1">1</button>
+      <button class="opt on" data-v="3">3</button>
+      <button class="opt" data-v="5">5</button>
+      <button class="opt" data-v="10">10</button>
+      <button class="opt" data-v="0">♾️ Endless</button>
+    </div>
+    <div class="lbl">Names</div>
+    <input id="n1" maxlength="14" placeholder="Player 1 (X)">
+    <input id="n2" maxlength="14" placeholder="Player 2 (O)">
+    <div id="aiNote" class="hide" style="color:var(--mute);font-size:.85rem">You play X. Mr. Unique plays O, and he doesn’t go easy!</div>
+    <button class="btn" id="start">Start game</button>
+  </section>
+
+  <section id="game" class="hide">
+    <div class="score">
+      <div class="pl x" id="p1"><b id="nm1"></b><span id="s1">0</span></div>
+      <div class="mid"><div id="rnd"></div><div>Draws: <b id="sd">0</b></div></div>
+      <div class="pl o" id="p2"><b id="nm2"></b><span id="s2">0</span></div>
+    </div>
+    <div class="status" id="status"></div>
+    <div class="board" id="board"></div>
+    <div class="row">
+      <button class="btn alt" id="reset">Restart match</button>
+      <button class="btn alt" id="menu">Menu</button>
+    </div>
+    <button class="btn hide" id="endless" style="margin-top:8px">End match &amp; see result</button>
+  </section>
+
+  <section id="result" class="card res hide">
+    <div style="font-size:3rem" id="rIcon">🏆</div>
+    <h2 id="rTitle"></h2>
+    <p id="rText" style="color:var(--mute)"></p>
+    <button class="btn" id="again">Play again</button>
+    <button class="btn alt" id="rmenu">Back to menu</button>
+  </section>
+
+  <button class="link" id="aboutBtn">About the creator</button>
+  <section id="about" class="card about hide">
+    <div class="av">U</div>
+    <h3 style="margin:4px 0">Mr. Unique (Uniqqoder)</h3>
+    <div style="color:var(--mute);font-size:.9rem">Daud AbdulGafar Olamilekan</div>
+    <p style="font-size:.95rem;line-height:1.5">Mr. Unique, also known as Uniqqoder, is the creator of this game. He designed and built it with HTML, CSS and JavaScript so friends can play together, or challenge him head-on. Think you can beat the creator?</p>
+  </section>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+let mode='pvp',rounds=3,S;
+function pick(box,cb){box.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;box.querySelectorAll('.opt').forEach(x=>x.classList.remove('on'));b.classList.add('on');cb(b.dataset.v)})}
+pick($('#modeOpts'),v=>{mode=v;$('#n2').classList.toggle('hide',v==='ai');$('#aiNote').classList.toggle('hide',v!=='ai');$('#n1').placeholder=v==='ai'?'Your name':'Player 1 (X)'});
+pick($('#roundOpts'),v=>rounds=+v);
+$('#theme').onclick=()=>{const r=document.documentElement,d=getComputedStyle(r).getPropertyValue('--bg').trim()==='#0e0d1f';r.dataset.theme=d?'light':'dark'};
+$('#aboutBtn').onclick=()=>$('#about').classList.toggle('hide');
+
+function show(id){['setup','game','result'].forEach(x=>$('#'+x).classList.toggle('hide',x!==id))}
+function startMatch(){
+  const a=$('#n1').value.trim()||(mode==='ai'?'You':'Player 1');
+  const b=mode==='ai'?'Mr. Unique':($('#n2').value.trim()||'Player 2');
+  S={a,b,sc:[0,0],d:0,r:1,first:0,board:Array(9).fill(''),turn:0,over:false};
+  $('#nm1').textContent=a+' (X)';$('#nm2').textContent=b+' (O)';
+  $('#endless').classList.toggle('hide',rounds!==0);
+  newRound(true);show('game');
+}
+function newRound(keep){
+  if(!keep)S.first=1-S.first;
+  S.board=Array(9).fill('');S.turn=S.first;S.over=false;draw();
+  if(mode==='ai'&&S.turn===1)aiMove();
+}
+function draw(win){
+  const bd=$('#board');bd.innerHTML='';
+  S.board.forEach((v,i)=>{const c=document.createElement('button');c.className='cell '+v+(win&&win.includes(i)?' win':'');c.textContent=v;c.disabled=!!v||S.over;c.setAttribute('aria-label','Cell '+(i+1)+(v?' '+v:''));c.onclick=()=>play(i);bd.appendChild(c)});
+  $('#s1').textContent=S.sc[0];$('#s2').textContent=S.sc[1];$('#sd').textContent=S.d;
+  $('#rnd').textContent=rounds?`Round ${Math.min(S.r,rounds)}/${rounds}`:`Round ${S.r}`;
+  $('#p1').classList.toggle('act',!S.over&&S.turn===0);$('#p2').classList.toggle('act',!S.over&&S.turn===1);
+  if(!S.over)$('#status').textContent=(S.turn?S.b:S.a)+'’s turn ('+(S.turn?'O':'X')+')';
+}
+function winner(b){for(const l of L)if(b[l[0]]&&b[l[0]]===b[l[1]]&&b[l[0]]===b[l[2]])return l;return null}
+function play(i){
+  if(S.over||S.board[i]||(mode==='ai'&&S.turn===1&&!S.humanOK&&S.thinking))return;
+  S.board[i]=S.turn?'O':'X';
+  const w=winner(S.board);
+  if(w){S.over=true;S.sc[S.turn]++;draw(w);$('#status').textContent='🎉 '+(S.turn?S.b:S.a)+' wins the round!';return endRound()}
+  if(S.board.every(Boolean)){S.over=true;S.d++;draw();$('#status').textContent='🤝 It’s a draw!';return endRound()}
+  S.turn=1-S.turn;draw();
+  if(mode==='ai'&&S.turn===1)aiMove();
+}
+function endRound(){
+  setTimeout(()=>{
+    if(rounds&&S.r>=rounds)return finish();
+    S.r++;newRound(false);
+  },1500);
+}
+function finish(){
+  const [x,y]=S.sc;let t,ic='🏆',tx=`Final score: ${S.a} ${x} – ${y} ${S.b}. Draws: ${S.d}.`;
+  if(x===y){t='Match drawn!';ic='🤝'}
+  else{const w=x>y?S.a:S.b;t=w+' wins the match!';if(mode==='ai')ic=x>y?'🏆':'😎';if(mode==='ai'&&y>x)t='Mr. Unique wins this one!'}
+  $('#rIcon').textContent=ic;$('#rTitle').textContent=t;$('#rText').textContent=tx;show('result');
+}
+/* Mr. Unique: minimax with a small chance of a human-like slip */
+function mm(b,t,d){
+  const w=winner(b);if(w)return b[w[0]]==='O'?10-d:d-10;
+  if(b.every(Boolean))return 0;
+  let best=t?-99:99;
+  for(let i=0;i<9;i++)if(!b[i]){b[i]=t?'O':'X';const s=mm(b,!t,d+1);b[i]='';best=t?Math.max(best,s):Math.min(best,s)}
+  return best;
+}
+function aiMove(){
+  S.thinking=true;
+  setTimeout(()=>{
+    const free=S.board.map((v,i)=>v?null:i).filter(v=>v!==null);
+    let mv;
+    if(Math.random()<.12)mv=free[Math.floor(Math.random()*free.length)];
+    else{let bs=-99;free.forEach(i=>{S.board[i]='O';const s=mm(S.board,false,1);S.board[i]='';if(s>bs){bs=s;mv=i}})}
+    S.thinking=false;
+    if(!S.over)play(mv);
+  },550);
+}
+$('#start').onclick=startMatch;
+$('#reset').onclick=startMatch;
+$('#again').onclick=startMatch;
+$('#menu').onclick=()=>show('setup');
+$('#rmenu').onclick=()=>show('setup');
+$('#endless').onclick=()=>{S.over=true;finish()};
+</script>
+</body>
+</html>
